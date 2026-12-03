@@ -1,0 +1,43 @@
+  
+  USE FOR C & L
+  
+  for(int x = 0; x < cnt; x++){
+                SC[x] = names.peek();
+                SCMI[x] = mileage.peek();
+                System.out.println(SC[x] + " " + SCMI[x]);
+                names.remove();
+                mileage.remove();
+            }
+            System.out.println();
+            for(int x = 0; x < cnt2; x++){
+                C[x] = names2.peek();
+                CMI[x] = mileage2.peek();
+                System.out.println(C[x] + " " + CMI[x]);
+                names2.remove();
+                mileage2.remove();
+            }
+            System.out.println();
+            for(int x = 0; x < cnt3; x++){
+                M[x] = names3.peek();
+                MMI[x] = mileage3.peek();
+                System.out.println(M[x] + " " + MMI[x]);
+                names3.remove();
+                mileage3.remove();
+            }
+            System.out.println();
+            for(int x = 0; x < cnt4; x++){
+                W[x] = names4.peek();
+                WMI[x] = mileage4.peek();
+                System.out.println(W[x] + " " + WMI[x]);
+                names4.remove();
+                mileage4.remove();
+            }
+            System.out.println();
+            for(int x = 0; x < cnt5; x++){
+                L[x] = names5.peek();
+                LMI[x] = mileage5.peek();
+                System.out.println(L[x] + " " + LMI[x]);
+                names5.remove();
+                mileage5.remove();
+            }
+
