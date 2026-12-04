@@ -106,27 +106,32 @@ public class prog1060hqueue {
                     if (temp.substring(1, 2).equals("S")) {
 
                         mirented.add(mileage.peek());   
-                        mileage.remove();
+                        names.poll();
+                        mileage.poll();
 
                     } else if (temp.substring(1, 2).equals("C")) {
 
                         mirented2.add(mileage2.peek());  
-                        mileage2.remove();
+                        names2.poll();
+                        mileage2.poll();
 
                     } else if (temp.substring(1, 2).equals("M")) {
 
                         mirented3.add(mileage3.peek());  
-                        mileage3.remove();
+                        names3.poll();
+                        mileage3.poll();
 
                     } else if (temp.substring(1, 2).equals("W")) {
 
                         mirented4.add(mileage4.peek()); 
-                        mileage4.remove(); 
+                        names4.poll();
+                        mileage4.poll(); 
 
                     } else if (temp.substring(1, 2).equals("L")) {
 
                         mirented5.add(mileage5.peek()); 
-                        mileage5.remove(); 
+                        names5.poll();
+                        mileage5.poll(); 
 
                     } else {
                         System.out.println("N/A");
@@ -149,17 +154,34 @@ public class prog1060hqueue {
                         rName = transact.next();
                         mCost = (meter - starting)*0.22;
                         daytax = temp2 * 18;
-                        System.out.println("Total Amount due " + mCost + daytax);
-
+                        System.out.println(rName);
+                        System.out.println("Starting Mileage " + starting);
+                        System.out.println("Ending Mileage " + meter);
+                        System.out.println("Miles Driven " + mCost);
+                        System.out.println("Days Driven " + daytax);
+                        System.out.println("Car Type: Sub Compact");
+                        System.out.println("Total Amount due " + (mCost + daytax));
+                        names.add(rName);
+                        mileage.add(meter);
+System.out.println();
 
                     } else if (temp.substring(1, 2).equals("C")) {
                         temp2 = Integer.parseInt(temp.substring(2, 3));
-                        starting = mirented2.peek();
+                       starting = mirented2.peek();
                         meter = transact.nextDouble();
                         rName = transact.next();
-                        mCost = (meter - starting)*0.22;
+                        mCost = (meter - starting)*0.25;
                         daytax = temp2 * 20.5;
-                        System.out.println("Total Amount due " + mCost + daytax);
+                        System.out.println(rName);
+                        System.out.println("Starting Mileage " + starting);
+                        System.out.println("Ending Mileage " + meter);
+                        System.out.println("Miles Driven " + mCost);
+                        System.out.println("Days Driven " + daytax);
+                        System.out.println("Car Type: Compact");
+                        System.out.println("Total Amount due " + (mCost + daytax));
+                        names2.add(rName);
+                        mileage2.add(meter);
+                        System.out.println();
                     } else if (temp.substring(1, 2).equals("M")) {
                         temp2 = Integer.parseInt(temp.substring(2, 3));
                         starting = mirented3.peek();
@@ -167,7 +189,16 @@ public class prog1060hqueue {
                         rName = transact.next();
                         mCost = (meter - starting)*.28;
                         daytax = temp2 * 22.75;
-                        System.out.println("Total Amount due " + mCost + daytax);
+                        System.out.println(rName);
+                        System.out.println("Starting Mileage " + starting);
+                        System.out.println("Ending Mileage " + meter);
+                        System.out.println("Miles Driven " + mCost);
+                        System.out.println("Days Driven " + daytax);
+                        System.out.println("Car Type: MidSize");
+                        System.out.println("Total Amount due " + (mCost + daytax));
+                        names3.add(rName);
+                        mileage3.add(meter);
+                        System.out.println();
                     } else if (temp.substring(1, 2).equals("W")) {
                         temp2 = Integer.parseInt(temp.substring(2, 3));
                         starting = mirented4.peek();
@@ -175,7 +206,16 @@ public class prog1060hqueue {
                         rName = transact.next();
                         mCost = (meter - starting)*.33;
                         daytax = temp2 * 28;
-                        System.out.println("Total Amount due " + mCost + daytax);
+                        System.out.println(rName);
+                        System.out.println("Starting Mileage " + starting);
+                        System.out.println("Ending Mileage " + meter);
+                        System.out.println("Miles Driven " + mCost);
+                        System.out.println("Days Driven " + daytax);
+                        System.out.println("Car Type: Wagon");
+                        System.out.println("Total Amount due " + (mCost + daytax));
+                        names4.add(rName);
+                        mileage4.add(meter);
+                        System.out.println();
                     } else if (temp.substring(1, 2).equals("L")) {
                         temp2 = Integer.parseInt(temp.substring(2, 3));
                         starting = mirented5.peek();
@@ -183,7 +223,16 @@ public class prog1060hqueue {
                         rName = transact.next();
                         mCost = (meter - starting)*0.37;
                         daytax = temp2 * 34;
-                        System.out.println("Total Amount due " + mCost + daytax);
+                        System.out.println(rName);
+                        System.out.println("Starting Mileage " + starting);
+                        System.out.println("Ending Mileage " + meter);
+                        System.out.println("Miles Driven " + mCost);
+                        System.out.println("Days Driven " + daytax);
+                        System.out.println("Car Type: Luxary");
+                        System.out.println("Total Amount due " + (mCost + daytax));
+                        names5.add(rName);
+                        mileage5.add(meter);
+                        System.out.println();
                     } else {
                         System.out.println("N/A");
                         
@@ -202,7 +251,7 @@ public class prog1060hqueue {
                     System.out.println(names4 + " " + mileage4);
                     System.out.println("Listing for Luxary");
                     System.out.println(names5 + " " + mileage5);
-
+                    System.out.println();
                 }
             }
         } catch (IOException e) {
