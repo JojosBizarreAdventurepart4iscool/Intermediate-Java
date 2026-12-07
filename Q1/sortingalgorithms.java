@@ -66,4 +66,73 @@ public class sortingalgorithms {
             gap = gap - 2;
         }
     }
+
+    public static <T extends Comparable<T>> void mergeSort(T[] arr){
+        //ToDo use Arrays.copyOf Range to get an array slice.
+        if(arr.length > 1){
+            int middle = arr.length/2;
+           // int[] L = arr[middle-1];
+           // int[] R = arr[middle..length(arr)];
+           Merge(A.mergeSort(L), MergeSort(R));
+        }
+    }
+
+    public static <T extends Comparable<T>> void merge(T[] arr, T[] l, T[] r){
+        int i = 0;
+        int j = 0; 
+        int k = 0;
+        while( i < l.length &&  j < r.length){
+            if(l[i].compareTo(r[j]) < 0){
+                arr[k] = l[i];
+                i = i +1;
+            }
+            else{
+                
+            }
+        }
+    }
+
+    public static <T extends Comparable<T>> void quickSort(T[] arr){
+        quickSort(arr, 0, arr.length-1);
+
+    }
+    public static <T extends Comparable<T>> void quickSort(T[] arr, int low, int high){
+            if(low < high){
+                int pivot = partition(arr, low, high);
+                quickSort(arr , low , pivot-1);
+                quickSort(arr, pivot+1, high);
+            }
+    }
+
+    public static <T extends Comparable<T>> int partition(T[] arr, int low, int high){
+        //generate pivoit - random element;
+        int pivoitIndex = low + (int)(Math.random() * (high - low + 1));
+        T pivot = arr[pivoitIndex];
+        int partitionIndex = low - 1;
+
+        for(int k = low; k <= high; k++){
+            if(arr[k].compareTo(pivot) <= 0){
+            partitionIndex++;
+            }
+        }
+        swap(arr,pivoitIndex, partitionIndex);
+
+        int i = low, j = high;
+
+        while(i < j){
+            if(arr[i].compareTo(pivot) <= 0){
+                i++;
+            }
+            else if(arr[j].compareTo(pivot) > 0){
+                j--;
+            }
+            else{
+                swap(arr, i, j);
+                i++;
+                j--;
+            }
+        }
+        return partitionIndex;
+    }
+
 }

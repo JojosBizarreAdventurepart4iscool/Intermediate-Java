@@ -101,7 +101,6 @@ public class prog1060hqueue {
                         System.out.println("N/A");
                     }
                 }
-//Code stops here because of nosuchelementexception
                 if (temp.substring(0, 1).equals("R")) {
                     if (temp.substring(1, 2).equals("S")) {
 
@@ -137,7 +136,6 @@ public class prog1060hqueue {
                         System.out.println("N/A");
                     }
                 }
-//Idk if this fully works
                 if (temp.substring(0, 1).equals("A")) {
                     int temp2 = 0;
                     double starting = 0;
