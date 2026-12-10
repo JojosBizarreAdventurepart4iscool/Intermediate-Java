@@ -67,66 +67,77 @@ public class sortingalgorithms {
         }
     }
 
-    public static <T extends Comparable<T>> void mergeSort(T[] arr){
-        //ToDo use Arrays.copyOf Range to get an array slice.
-        if(arr.length > 1){
-            int middle = arr.length/2;
-           // int[] L = arr[middle-1];
-           // int[] R = arr[middle..length(arr)];
-           Merge(A.mergeSort(L), MergeSort(R));
+    public static <T extends Comparable<T>> void mergeSort(T[] arr) {
+        if (arr.length > 1) {
+            int middle = arr.length / 2;
+            T[] L = Arrays.copyOfRange(arr, 0, middle);
+            T[] R = Arrays.copyOfRange(arr, middle, arr.length);
+            mergeSort(L);
+            mergeSort(R);
+            merge(arr, L, R);
         }
     }
 
-    public static <T extends Comparable<T>> void merge(T[] arr, T[] l, T[] r){
+    public static <T extends Comparable<T>> void merge(T[] arr, T[] l, T[] r) {
         int i = 0;
-        int j = 0; 
+        int j = 0;
         int k = 0;
-        while( i < l.length &&  j < r.length){
-            if(l[i].compareTo(r[j]) < 0){
+        while (i < l.length && j < r.length) {
+            if (l[i].compareTo(r[j]) < 0) {
                 arr[k] = l[i];
-                i = i +1;
+                i = i + 1;
+            } else {
+                arr[k] = r[j];
+                j = j + 1;
             }
-            else{
-                
-            }
+            k = k + 1;
+        }
+        while (i < l.length) {
+            arr[k] = l[i];
+            i = i + 1;
+            k = k + 1;
+        }
+        while (j < r.length) {
+            arr[k] = r[j];
+            j = j + 1;
+            k = k + 1;
         }
     }
 
-    public static <T extends Comparable<T>> void quickSort(T[] arr){
-        quickSort(arr, 0, arr.length-1);
+    public static <T extends Comparable<T>> void quickSort(T[] arr) {
+        quickSort(arr, 0, arr.length - 1);
 
     }
-    public static <T extends Comparable<T>> void quickSort(T[] arr, int low, int high){
-            if(low < high){
-                int pivot = partition(arr, low, high);
-                quickSort(arr , low , pivot-1);
-                quickSort(arr, pivot+1, high);
-            }
+
+    public static <T extends Comparable<T>> void quickSort(T[] arr, int low, int high) {
+        if (low < high) {
+            int pivot = partition(arr, low, high);
+            quickSort(arr, low, pivot - 1);
+            quickSort(arr, pivot + 1, high);
+        }
     }
 
-    public static <T extends Comparable<T>> int partition(T[] arr, int low, int high){
-        //generate pivoit - random element;
-        int pivoitIndex = low + (int)(Math.random() * (high - low + 1));
+    public static <T extends Comparable<T>> int partition(T[] arr, int low, int high) {
+        // generate pivoit - random element;
+        int pivoitIndex = low + (int) (Math.random() * (high - low + 1));
         T pivot = arr[pivoitIndex];
         int partitionIndex = low - 1;
 
-        for(int k = low; k <= high; k++){
-            if(arr[k].compareTo(pivot) <= 0){
-            partitionIndex++;
+        for (int k = low; k <= high; k++) {
+            if (arr[k].compareTo(pivot) <= 0) {
+                partitionIndex++;
             }
         }
-        swap(arr,pivoitIndex, partitionIndex);
+        swap(arr, pivoitIndex, partitionIndex);
 
         int i = low, j = high;
 
-        while(i < j){
-            if(arr[i].compareTo(pivot) <= 0){
+        while (i < j) {
+            if (arr[i].compareTo(pivot) <= 0) {
                 i++;
-            }
-            else if(arr[j].compareTo(pivot) > 0){
+            } else if (arr[j].compareTo(pivot) > 0) {
                 j--;
-            }
-            else{
+            } else {
                 swap(arr, i, j);
                 i++;
                 j--;
