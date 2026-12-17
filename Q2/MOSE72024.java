@@ -19,13 +19,12 @@ public class MOSE72024 {
                 String[] temp2 = temp.split("x");
                 double num1 = Double.parseDouble(temp2[0]);
                 double num2 = Double.parseDouble(temp2[1]);
-                //Stops at num3 cause of index out of bounds
                 double num3 = Double.parseDouble(temp2[2]);
                 double volume = num1*num2*num3;
                 System.out.println(volume);
             }
             System.out.println();
-            
+
             
         } catch (IOException e) {
             System.out.println("Error: " + e.getMessage());
